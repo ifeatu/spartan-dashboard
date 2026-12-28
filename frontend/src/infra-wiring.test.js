@@ -90,6 +90,29 @@ describe('nginx.conf — /api/bob/ locations carry the bob-auth.conf include', (
   })
 })
 
+describe('nginx.conf — every location needs the dashboard login unless listed here', () => {
+  // Add a path only if anyone on the internet may read it.
+  const isOpen = (p) => p === '= /healthz' || p === '= /voice' || p.startsWith('/api/health/')
+  const blocks = parseNginxLocationBlocks(nginxConf)
+  const has = (b, re) => b.body.some((l) => re.test(l))
+
+  it('parses every location in the file', () => {
+    expect(blocks.length).toBe((nginxConf.match(/^\s*location\s/gm) || []).length)
+  })
+
+  it('has no location without auth_basic outside the open list', () => {
+    const unguarded = blocks
+      .filter((b) => !isOpen(b.path))
+      .filter((b) => !has(b, /^\s*auth_basic\s+"[^"]+";/) || !has(b, /^\s*auth_basic_user_file\s+\/etc\/nginx\/\.htpasswd;/))
+      .map((b) => b.path)
+    expect(unguarded).toEqual([])
+  })
+
+  it('never turns the login off', () => {
+    expect(nginxConf).not.toMatch(/^\s*auth_basic\s+off\s*;/m)
+  })
+})
+
 describe('docker-compose.yml — bob-auth.conf is mounted into spartan-dashboard', () => {
   it('mounts ./bob-auth.conf:/etc/nginx/bob-auth.conf:ro on the spartan-dashboard service', () => {
     const serviceBlock = getComposeServiceBlock(dockerCompose, 'spartan-dashboard')
@@ -126,5 +149,9 @@ describe('.gitignore — bob-auth.conf stays out of the repo', () => {
   it('lists bob-auth.conf (it holds a live secret and must never be committed)', () => {
     const listed = gitignore.split('\n').some((line) => line.trim() === 'bob-auth.conf')
     expect(listed).toBe(true)
+  })
+
+  it('lists htpasswd, so a deploy cannot overwrite the live login file', () => {
+    expect(gitignore.split('\n').some((line) => line.trim() === 'htpasswd')).toBe(true)
   })
 })

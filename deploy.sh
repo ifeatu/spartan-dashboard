@@ -131,6 +131,7 @@ RSYNC_EXCLUDES=(
   --exclude='build/'
   --exclude='.DS_Store'
   --exclude='.env'
+  --exclude='htpasswd'
 )
 
 echo ""

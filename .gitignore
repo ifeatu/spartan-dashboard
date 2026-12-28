@@ -7,8 +7,8 @@ node_modules/
 *.log
 npm-debug.log*
 
-# Secrets (DO NOT commit the real htpasswd to public repo)
-# htpasswd
+# Secrets (live only on the NAS)
+htpasswd
 
 # OS
 .DS_Store
