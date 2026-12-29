@@ -25,7 +25,6 @@
   --rt-rule: #c9c9c9;
   --rt-zone-a: #f6f6f6;
   --rt-zone-b: #ebebeb;
-  --rt-yellow: #ffd100;
   --rt-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --rt-body: 'Avenir Next', 'Segoe UI', Arial, sans-serif;
 
@@ -245,13 +244,13 @@
   text-anchor: middle;
 }
 
-.rt-short-empty {
+.rt-built-on-empty {
   fill: var(--rt-mute);
   font-family: var(--rt-display);
   font-size: 13px;
 }
 
-.rt-short-item {
+.rt-built-on-item {
   fill: var(--rt-ink);
   font-family: var(--rt-display);
   font-weight: 700;
@@ -260,7 +259,7 @@
   cursor: pointer;
 }
 
-.rt-short-item:hover {
+.rt-built-on-item:hover {
   opacity: 0.75;
 }
 
@@ -374,15 +373,6 @@
 .rt-key-hollow {
   width: 10px;
   height: 10px;
-  border: 2px solid var(--rt-ink);
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.rt-key-yellow {
-  width: 10px;
-  height: 10px;
-  background: var(--rt-yellow);
   border: 2px solid var(--rt-ink);
   border-radius: 50%;
   display: inline-block;

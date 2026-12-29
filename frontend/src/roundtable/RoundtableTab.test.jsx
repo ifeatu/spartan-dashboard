@@ -36,14 +36,10 @@ describe('layoutMap', () => {
     const i4 = model.stations.find((s) => s.idea_id === 'I-4')
     expect(i1.x).toBeLessThan(i4.x)
     expect(i1.seat).toBe('chief')
-    expect(i1.isYellow).toBe(true)
-    expect(i4.isYellow).toBe(false)
-    // I-1 has extensions → reaches the wall (short list)
+    // I-1 has extensions → reaches the wall (built on by others)
     expect(i1.reachesWall).toBe(true)
     expect(i4.reachesWall).toBe(false)
-    expect(model.shortList.map((s) => s.idea_id)).toEqual(['I-1', 'I-3'])
-    // yellow appears once
-    expect(model.stations.filter((s) => s.isYellow)).toHaveLength(1)
+    expect(model.builtOn.map((s) => s.idea_id)).toEqual(['I-1', 'I-3'])
   })
 
   it('draws extension seats through the parent station (interchange)', () => {
@@ -57,7 +53,7 @@ describe('layoutMap', () => {
     const model = layoutMap({ session: { id: 2, status: 'running', round: 2 }, messages: [], ideas: [] })
     expect(model.stations).toHaveLength(0)
     expect(model.lines.length).toBeGreaterThan(0)
-    expect(model.shortList).toHaveLength(0)
+    expect(model.builtOn).toHaveLength(0)
     expect(model.stalled).toBe(true)
   })
 
@@ -118,6 +114,8 @@ describe('RoundtableTab', () => {
     expect(screen.getByRole('img', { name: /transit map/i })).toBeTruthy()
     expect(screen.getAllByText('I-1').length).toBeGreaterThan(0)
     expect(screen.getByText(/IDEAS CROSS/i)).toBeTruthy()
+    expect(screen.getByText('BUILT ON BY OTHERS')).toBeTruthy()
+    expect(screen.queryByText(/short list/i)).toBeNull()
 
     // transcript follows the map
     expect(screen.getByRole('heading', { name: 'Transcript' })).toBeTruthy()

@@ -17,7 +17,6 @@ export const COLORS = {
   orange: '#FF9900',
   blue: '#1F4FE0',
   green: '#00965E',
-  yellow: '#FFD100',
 }
 
 export const TRUNK_HEX = {
@@ -85,8 +84,8 @@ export function resolveSeats(data) {
  * Zones: rounds 1–3 left to right. Each seat is a horizontal line.
  * Stations sit at (round, seat). An extension from another seat draws that
  * seat's line through the station (interchange). Critiques are hollow marks
- * beside the station. Stations with extensions reach the ink wall (short list).
- * Yellow is I-1 only.
+ * beside the station. Stations with extensions reach the ink wall (built on
+ * by others). The export has no field for Chief's ranking, so the map shows none.
  */
 export function layoutMap(data) {
   const seats = resolveSeats(data)
@@ -142,7 +141,6 @@ export function layoutMap(data) {
       body: idea.body || '',
       x,
       y,
-      isYellow: ideaNum(idea.idea_id) === 1,
       critiques,
       extensions,
       reachesWall: extensions.length > 0,
@@ -177,7 +175,7 @@ export function layoutMap(data) {
     }
   })
 
-  const shortList = stations
+  const builtOn = stations
     .filter((s) => s.reachesWall)
     .slice()
     .sort((a, b) => ideaNum(a.idea_id) - ideaNum(b.idea_id))
@@ -198,7 +196,7 @@ export function layoutMap(data) {
     })),
     stations,
     lines,
-    shortList,
+    builtOn,
     messages,
     messageCount: messages.length,
     stalled: ideas.length === 0,

@@ -140,7 +140,6 @@ function MapSvg({ model, selectedId, onSelect }) {
 
       {model.stations.map((st) => {
         const selected = selectedId === st.idea_id
-        const fill = st.isYellow ? COLORS.yellow : COLORS.paper
         return (
           <g
             key={st.idea_id}
@@ -156,7 +155,7 @@ function MapSvg({ model, selectedId, onSelect }) {
             role="button"
             aria-label={`Idea ${st.idea_id} from ${st.seat}, round ${st.round}`}
           >
-            <circle cx={st.x} cy={st.y} r={selected ? 9 : 7} fill={fill} stroke={COLORS.ink} strokeWidth="2.5" />
+            <circle cx={st.x} cy={st.y} r={selected ? 9 : 7} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth="2.5" />
             <text x={st.x} y={st.y + 22} className="rt-station-label">
               {st.idea_id}
             </text>
@@ -194,21 +193,21 @@ function MapSvg({ model, selectedId, onSelect }) {
         IDEAS CROSS / ACTIONS WAIT FOR PIERRE
       </text>
 
-      <g className="rt-shortlist">
+      <g className="rt-built-on">
         <text x={model.wallX + model.wallW + 18} y={52} className="rt-zone-label">
-          CHIEF’S SHORT LIST
+          BUILT ON BY OTHERS
         </text>
-        {model.shortList.length === 0 ? (
-          <text x={model.wallX + model.wallW + 18} y={80} className="rt-short-empty">
+        {model.builtOn.length === 0 ? (
+          <text x={model.wallX + model.wallW + 18} y={80} className="rt-built-on-empty">
             none this session
           </text>
         ) : (
-          model.shortList.map((st, i) => (
+          model.builtOn.map((st, i) => (
             <text
               key={st.idea_id}
               x={model.wallX + model.wallW + 18}
               y={80 + i * 22}
-              className="rt-short-item"
+              className="rt-built-on-item"
               onClick={() => onSelect(st)}
             >
               {st.idea_id} · {st.seat}
@@ -396,10 +395,6 @@ export default function RoundtableTab() {
                 <span className="rt-key-item">
                   <span className="rt-key-hollow" />
                   critique
-                </span>
-                <span className="rt-key-item">
-                  <span className="rt-key-yellow" />
-                  I-1 (once)
                 </span>
               </div>
 
