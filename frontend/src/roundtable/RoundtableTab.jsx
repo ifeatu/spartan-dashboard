@@ -81,7 +81,7 @@ function StationDetail({ station, onClose }) {
           <ul>
             {station.critiques.map((c) => (
               <li key={c.id}>
-                <strong>{c.seat}</strong> — hollow mark beside this station
+                <strong>{c.seat}</strong>: {c.body}
               </li>
             ))}
           </ul>
@@ -95,7 +95,7 @@ function StationDetail({ station, onClose }) {
           <ul>
             {station.extensions.map((x) => (
               <li key={x.id}>
-                <strong>{x.seat}</strong> — {x.seat}’s line runs through this station
+                <strong>{x.seat}</strong>: {x.body}
               </li>
             ))}
           </ul>
@@ -262,7 +262,6 @@ export default function RoundtableTab() {
   const [usingFixture, setUsingFixture] = useState(false)
   const [selectedSessionId, setSelectedSessionId] = useState(null)
   const [data, setData] = useState(null)
-  const [sessionError, setSessionError] = useState(null)
   const [selected, setSelected] = useState(null)
 
   const loadList = useCallback(async () => {
@@ -270,7 +269,13 @@ export default function RoundtableTab() {
     setListError(null)
     try {
       const list = await fetchSessionList()
-      if (!list.length) throw new Error('empty export directory')
+      if (!list.length) {
+        setUsingFixture(false)
+        setSessions([])
+        setSelectedSessionId(null)
+        setData(null)
+        return
+      }
       const rows = await Promise.all(
         list.slice(0, 30).map(async (row) => {
           try {
@@ -293,8 +298,12 @@ export default function RoundtableTab() {
       setUsingFixture(false)
       setSelectedSessionId(ok[0].id)
       setData(ok[0].data)
-    } catch {
-      // Local / test path: the fixture is a real export JSON, rendered from that file alone.
+    } catch (err) {
+      // Sample data is for development only. In production a failure must look like one.
+      if (!import.meta.env.DEV) {
+        setListError(`Could not load sessions: ${err.message}`)
+        return
+      }
       setUsingFixture(true)
       setSessions([
         {
@@ -324,10 +333,7 @@ export default function RoundtableTab() {
       const found = sessions.find((s) => s.id === id)
       return found?.data || prev
     })
-    if (usingFixture && id === fixtureSession.session.id) {
-      setData(fixtureSession)
-    }
-  }, [sessions, usingFixture])
+  }, [sessions])
 
   const model = useMemo(() => (data ? layoutMap(data) : null), [data])
   const transcript = useMemo(() => (data ? transcriptLines(data) : []), [data])
@@ -354,7 +360,6 @@ export default function RoundtableTab() {
         />
 
         <div className="rt-main">
-          {sessionError && <div className="rt-banner">{sessionError}</div>}
           {model ? (
             <>
               <div className="rt-map-scroll">
@@ -412,7 +417,7 @@ export default function RoundtableTab() {
               </section>
             </>
           ) : (
-            !sessionError && <div className="rt-picker-empty">Loading session…</div>
+            listLoading && <div className="rt-picker-empty">Loading session…</div>
           )}
         </div>
       </div>

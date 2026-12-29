@@ -94,6 +94,7 @@ describe('RoundtableTab', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
   })
 
   function stubFetch(handler) {
@@ -133,6 +134,28 @@ describe('RoundtableTab', () => {
     expect(within(detail).getByText(/chief/i)).toBeTruthy()
     expect(within(detail).getByText('Critiques')).toBeTruthy()
     expect(within(detail).getByText('Extensions')).toBeTruthy()
+    expect(within(detail).getByText(/Name who publishes the number/i)).toBeTruthy()
+    expect(within(detail).getByText(/weekly desk card/i)).toBeTruthy()
+  })
+
+  it('shows the failure, never the sample session, in production', async () => {
+    vi.stubEnv('DEV', false)
+    stubFetch(async () => jsonResp({}, 401))
+    render(<RoundtableTab />)
+    await waitFor(() => {
+      expect(screen.getByText(/Could not load sessions: session list HTTP 401/)).toBeTruthy()
+    })
+    expect(screen.queryByText(/synthetic fixture/i)).toBeNull()
+    expect(screen.queryByText(/Loading session/i)).toBeNull()
+  })
+
+  it('says so when there are no exports yet', async () => {
+    stubFetch(async () => jsonResp([]))
+    render(<RoundtableTab />)
+    await waitFor(() => {
+      expect(screen.getByText(/No roundtable exports yet/i)).toBeTruthy()
+    })
+    expect(screen.queryByText(/synthetic fixture/i)).toBeNull()
   })
 
   it('renders a zero-idea session without errors', async () => {

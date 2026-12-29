@@ -116,6 +116,8 @@ export function layoutMap(data) {
     return PAD_L + (r - 1) * ZONE_W + ZONE_W / 2
   }
 
+  const bodyById = new Map(messages.map((m) => [m.id, m.body || '']))
+
   const stack = {}
   const stations = ideas.map((idea) => {
     const key = `${idea.seat}:${idea.round}`
@@ -128,10 +130,11 @@ export function layoutMap(data) {
       id: c.id,
       seat: c.seat,
       kind: c.kind || 'critique',
+      body: bodyById.get(c.id) || '',
       x: x + 16 + (ci % 2) * 10,
       y: y - 14 - Math.floor(ci / 2) * 10,
     }))
-    const extensions = idea.extensions || []
+    const extensions = (idea.extensions || []).map((x) => ({ ...x, body: bodyById.get(x.id) || '' }))
     return {
       idea_id: idea.idea_id,
       seat: idea.seat,
