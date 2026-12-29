@@ -23,8 +23,8 @@ COPY nginx.conf /etc/nginx/conf.d/spartan-dashboard.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 # htpasswd will be mounted at runtime via volume
-# Ensure nginx can read it
-RUN mkdir -p /etc/nginx && chmod 755 /etc/nginx
+# Ensure nginx can read it; roundtable exports mount over this path
+RUN mkdir -p /etc/nginx /usr/share/nginx/roundtable && chmod 755 /etc/nginx
 
 EXPOSE 80
 

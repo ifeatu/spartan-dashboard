@@ -22,6 +22,9 @@ services:
       # Chief (Voice): `proxy_set_header Authorization "Bearer <MUSE_DASHBOARD_VOICE_TOKEN>";`
       # for /api/voice/signed-url. NAS only, mode 600; see muse-voice-auth.conf.example.
       - ./muse-voice-auth.conf:/etc/nginx/muse-voice-auth.conf:ro
+      # Roundtable exports (chair loop → NAS). Read-only; the Roundtable tab
+      # lists this directory and renders each <id>.json from that file alone.
+      - /volume1/docker/spartan-status/roundtable:/usr/share/nginx/roundtable:ro
     restart: unless-stopped
     extra_hosts:
       - "host.docker.internal:host-gateway"

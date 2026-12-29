@@ -43,6 +43,30 @@
   color: var(--text-dim);
 }
 
+.header-tabs {
+  display: flex;
+  gap: 6px;
+  margin-left: 16px;
+}
+
+.header-tab {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.header-tab.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
 .header-right {
   display: flex;
   align-items: center;

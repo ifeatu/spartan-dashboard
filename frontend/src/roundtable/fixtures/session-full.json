@@ -1,0 +1,154 @@
+{
+  "session": {
+    "id": 1001,
+    "question": "Synthetic fixture: how should the room cut catalog cartons over the next quarter?",
+    "status": "done",
+    "seats": ["bob", "chief", "coach", "cycleforge", "ifeoma", "iris", "scribe", "susan"],
+    "round": 3,
+    "message_budget": 60,
+    "messages_used": 9,
+    "created_at": "2026-12-01T10:00:00Z",
+    "started_at": "2026-12-01T10:05:00Z",
+    "finished_at": "2026-12-01T10:40:00Z",
+    "artifact_id": 0,
+    "error": null
+  },
+  "messages": [
+    {
+      "id": 1,
+      "session_id": 1001,
+      "round": 1,
+      "seat": "chief",
+      "kind": "idea",
+      "idea_id": "I-1",
+      "parent_idea_id": null,
+      "body": "Publish a quarterly carton budget by corridor, so every seat knows the ceiling before it ships.",
+      "created_at": "2026-12-01T10:06:00Z"
+    },
+    {
+      "id": 2,
+      "session_id": 1001,
+      "round": 1,
+      "seat": "susan",
+      "kind": "idea",
+      "idea_id": "I-2",
+      "parent_idea_id": null,
+      "body": "Ask the loudest customer cohort to rank three packaging cuts and take only the top one.",
+      "created_at": "2026-12-01T10:08:00Z"
+    },
+    {
+      "id": 3,
+      "session_id": 1001,
+      "round": 1,
+      "seat": "iris",
+      "kind": "idea",
+      "idea_id": "I-3",
+      "parent_idea_id": null,
+      "body": "Redraw the outer carton as a shared template the studio can proof in one sitting.",
+      "created_at": "2026-12-01T10:10:00Z"
+    },
+    {
+      "id": 4,
+      "session_id": 1001,
+      "round": 2,
+      "seat": "bob",
+      "kind": "critique",
+      "idea_id": null,
+      "parent_idea_id": "I-1",
+      "body": "A corridor budget without a measurement owner will drift inside a month. Name who publishes the number.",
+      "created_at": "2026-12-01T10:18:00Z"
+    },
+    {
+      "id": 5,
+      "session_id": 1001,
+      "round": 2,
+      "seat": "coach",
+      "kind": "extension",
+      "idea_id": null,
+      "parent_idea_id": "I-1",
+      "body": "Ship the budget as a weekly desk card the operators actually read, not a quarterly PDF.",
+      "created_at": "2026-12-01T10:20:00Z"
+    },
+    {
+      "id": 6,
+      "session_id": 1001,
+      "round": 2,
+      "seat": "scribe",
+      "kind": "extension",
+      "idea_id": null,
+      "parent_idea_id": "I-3",
+      "body": "Archive the template proof with the cut list so the next quarter reuses the board.",
+      "created_at": "2026-12-01T10:22:00Z"
+    },
+    {
+      "id": 7,
+      "session_id": 1001,
+      "round": 3,
+      "seat": "ifeoma",
+      "kind": "idea",
+      "idea_id": "I-4",
+      "parent_idea_id": null,
+      "body": "Tie one pilot corridor to the new template and count cartons for four weeks before spreading it.",
+      "created_at": "2026-12-01T10:30:00Z"
+    },
+    {
+      "id": 8,
+      "session_id": 1001,
+      "round": 3,
+      "seat": "cycleforge",
+      "kind": "extension",
+      "idea_id": null,
+      "parent_idea_id": "I-1",
+      "body": "Wire the corridor ceiling into the packing queue so an overage blocks the last box, not the first.",
+      "created_at": "2026-12-01T10:32:00Z"
+    },
+    {
+      "id": 9,
+      "session_id": 1001,
+      "round": 3,
+      "seat": "chief",
+      "kind": "synthesis",
+      "idea_id": null,
+      "parent_idea_id": null,
+      "body": "Take I-1 with the desk card and the packing-queue veto. Prove I-3 on one corridor (I-4). Drop the cohort ranking until a later pass.",
+      "created_at": "2026-12-01T10:38:00Z"
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "I-1",
+      "seat": "chief",
+      "round": 1,
+      "body": "Publish a quarterly carton budget by corridor, so every seat knows the ceiling before it ships.",
+      "critiques": [{ "id": 4, "seat": "bob", "kind": "critique" }],
+      "extensions": [
+        { "id": 5, "seat": "coach", "kind": "extension" },
+        { "id": 8, "seat": "cycleforge", "kind": "extension" }
+      ]
+    },
+    {
+      "idea_id": "I-2",
+      "seat": "susan",
+      "round": 1,
+      "body": "Ask the loudest customer cohort to rank three packaging cuts and take only the top one.",
+      "critiques": [],
+      "extensions": []
+    },
+    {
+      "idea_id": "I-3",
+      "seat": "iris",
+      "round": 1,
+      "body": "Redraw the outer carton as a shared template the studio can proof in one sitting.",
+      "critiques": [],
+      "extensions": [{ "id": 6, "seat": "scribe", "kind": "extension" }]
+    },
+    {
+      "idea_id": "I-4",
+      "seat": "ifeoma",
+      "round": 3,
+      "body": "Tie one pilot corridor to the new template and count cartons for four weeks before spreading it.",
+      "critiques": [],
+      "extensions": []
+    }
+  ]
+}
