@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import './App.css'
+import RoundtableTab from './roundtable/RoundtableTab.jsx'
 
 const BOB_SECRET = import.meta.env.VITE_BOB_SECRET || ''
 
@@ -1055,6 +1056,7 @@ function DirectCcpPanel() {
 const REFRESH_INTERVAL = 30_000
 
 export default function App() {
+  const [view, setView] = useState('fleet')
   const [results, setResults] = useState({})
   const [selectedId, setSelectedId] = useState(null)
   const [lastUpdated, setLastUpdated] = useState(null)
@@ -1159,6 +1161,22 @@ export default function App() {
         <div className="header-left">
           <div className="logo">SPARTAN <span>//</span> COMMAND</div>
           <div className="header-meta">Fleet Dashboard v2 · {total} services</div>
+          <nav className="header-tabs" aria-label="Views">
+            <button
+              type="button"
+              className={`header-tab${view === 'fleet' ? ' active' : ''}`}
+              onClick={() => setView('fleet')}
+            >
+              Fleet
+            </button>
+            <button
+              type="button"
+              className={`header-tab${view === 'roundtable' ? ' active' : ''}`}
+              onClick={() => setView('roundtable')}
+            >
+              Roundtable
+            </button>
+          </nav>
         </div>
         <div className="header-right">
           <div className="refresh-status">
@@ -1171,6 +1189,10 @@ export default function App() {
         </div>
       </header>
 
+      {view === 'roundtable' ? (
+        <RoundtableTab />
+      ) : (
+        <>
       {/* Auth circuit-breaker banner: shown when all /api/health/* return 401 twice running */}
       {authBlocked && (
         <div className="auth-error-banner">
@@ -1261,6 +1283,8 @@ export default function App() {
           result={results[selectedId]}
           onClose={() => setSelectedId(null)}
         />
+      )}
+        </>
       )}
     </div>
   )
